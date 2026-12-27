@@ -1,5 +1,9 @@
 # dsh-esign-track
 
+[![npm version](https://img.shields.io/npm/v/dsh-esign-track?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-esign-track)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-esign-track?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-esign-track?ref=badge)
+
 简体中文 | [English](README-en.md)
 
 **面向 DeepSeek Harness 的跨平台电子签进度追踪与本地存证验真插件：统一归一化 e签宝、法大大与腾讯电子签状态机，自动输出超 48 小时未签催办清单与 SHA-256 证据包防篡改校验，严格只读绝不静默代签。**
@@ -33,6 +37,11 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-esign-track'
 > 查询当前电子签台账中所有处于签署中的合同，列出等待超过 48 小时未签的催办清单，并校验 `flow_001` 归档证据包的 SHA-256 封存完整性。
 
 卸载请执行 `dsh plugin --profile <name> remove dsh-esign-track`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -74,7 +83,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-esign-track'
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`cordis ^4.0.0`
+- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
 
