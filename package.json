@@ -1,6 +1,6 @@
 {
   "name": "dsh-esign-track",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Read-only e-signature flow tracker, >48h overdue reminder, and SHA-256 evidence verifier across eSignBao/Fadada/Tencent ESS for DSH",
   "license": "Apache-2.0",
   "author": "PerryLink",
