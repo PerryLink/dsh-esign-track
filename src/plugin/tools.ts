@@ -35,6 +35,7 @@ export function createEsignTrackTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return boundedJson(listEsignFlows({ ...args, overdueHoursThreshold: args.overdueHoursThreshold ?? 48 }))
     },
@@ -52,6 +53,7 @@ export function createEsignTrackTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return boundedJson(getEsignFlowStatus(args))
     },
@@ -86,6 +88,7 @@ export function createEsignTrackTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return boundedJson(verifyEvidenceSeal(args.manifestPath))
     },
