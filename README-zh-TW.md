@@ -4,7 +4,7 @@
 
 **面向 DSH 0.4.x 的跨平台電子簽進度追蹤、超 48 小時催辦與 SHA-256 存證驗真外掛**
 
-DSH 0.4.x · v0.1.2 · Plugin Local-Only · 零配置
+DSH 0.4.x · v0.1.3 · Plugin Local-Only · 零配置
 
 [简体中文](README.md) · [English](README-en.md) · **繁體中文** · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

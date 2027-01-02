@@ -4,7 +4,7 @@
 
 **Rastreador de firma electrónica de solo lectura, recordatorios >48 h y verificación de sellos SHA-256 para DSH 0.4.x**
 
-DSH 0.4.x · v0.1.2 · Plugin Local-Only · Cero Configuración
+DSH 0.4.x · v0.1.3 · Plugin Local-Only · Cero Configuración
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · **Español** · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
