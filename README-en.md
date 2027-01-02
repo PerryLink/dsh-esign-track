@@ -1,93 +1,54 @@
+<div align="center">
+
 # dsh-esign-track
 
-[简体中文](README.md) | English
+**Read-only e-signature tracker, >48h overdue reminder, and SHA-256 seal verifier across eSignBao, Fadada, and Tencent ESS for DSH 0.4.x**
 
-> E-signature contract lifecycle tracker, evidence-chain archiver, and SHA-256 seal integrity verifier (`perrylink-esign-track`).
+DSH 0.4.x · v0.1.2 · Plugin Local-Only · Zero-Config
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: Local-first evidence vault with optional read-only connector adapters for e-signature platforms
-- **License**: Apache-2.0
-<!-- /automd:compat -->
+[简体中文](README.md) · **English** · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-## Overview
+</div>
 
-`dsh-esign-track` brings visibility and audit readiness to electronic contracts (eSignBao, Fadada, DocuSign, or local signed PDFs). Track pending signature flows, inspect signer bottlenecks, archive complete evidence bundles locally, and verify SHA-256 tamper-evident seal digests—strictly without ever signing contracts automatically.
+`dsh-esign-track` (Cordis ID: `perrylink-esign-track`) normalizes eSignBao, Fadada, and Tencent ESS into a unified 5-state lifecycle (`draft → signing → completed / expired / revoked`), surfaces signers waiting more than 48 hours, and archives signed contracts with audit logs into SHA-256 sealed local evidence bundles (`evidence-manifest.json`). It is strictly read-only on signing actions and never signs on behalf of users.
 
-## Quick Start
+## Key Features
 
-Install the plugin in DeepSeek Harness:
+- **Unified Three-Provider State Machine**: Normalizes eSignBao, Fadada, and Tencent ESS statuses into a consistent 5-state model.
+- **>48h Overdue Signer Radar**: Computes pending wait hours per signer and outputs a prioritized follow-up list with configurable thresholds.
+- **SHA-256 Evidence Sealing & Verification**: Atomically writes `evidence-manifest.json` and recomputes per-file and bundle hashes to catch any single-byte tampering (`sha256_mismatch`).
+- **Zero Silent Proxy-Signing**: Exposes no signing, stamping, or revocation endpoints by design.
+
+## Tools Overview
+
+| Tool | Risk Level | Description |
+| --- | --- | --- |
+| `esign_list_flows` | R0 Local Read-Only | Filters signing flows by provider/status and builds a >48h overdue reminder list |
+| `esign_get_status` | R0 Local Read-Only | Inspects a single flow's normalized status, signer count, and pending wait duration |
+| `esign_archive_evidence` | R1 Local Write | Archives signed contracts and audit logs into a local SHA-256 sealed evidence bundle |
+| `esign_verify_seal` | R0 Local Read-Only | Recomputes per-file and bundle SHA-256 hashes to detect missing or tampered files |
+
+## Quick Install
+
+Requirements: DSH `>=0.4.0-rc.1 <0.5.0-0`, Node.js `^24.22.3 || >=26.13.1`.
 
 ```bash
-dsh plugin add dsh-esign-track
+dsh plugin --profile <name> add dsh-esign-track
 ```
-
-Or configure it in `cordis.patch.yml`:
-
-```yaml
-plugins:
-  perrylink-esign-track:
-    archiveDir: ~/.dsh/esign-evidence
-```
-
-**First prompt to try**:
-
-> List all open e-signature flows awaiting counterparty signature for more than 5 days, archive the completed MSA evidence bundle locally, and verify its SHA-256 seal digest.
-
-## Core Capabilities
-
-- **Contract Flow Directory**: Lists active, pending, completed, expired, and voided signature envelopes (`esign_list_flows`).
-- **Signer Bottleneck Status**: Inspects per-party signing order, timestamps, and overdue reminders (`esign_get_status`).
-- **Evidence-Chain Archiving**: Packages signed PDFs, audit trails, and hash manifests into a local evidence directory (`esign_archive_evidence`).
-- **Seal & Digest Verification**: Recomputes SHA-256 file hashes against archived manifests to detect post-signing tampering (`esign_verify_seal`).
-
-## How It Works
-
-1. Query active contract flows via `esign_list_flows` and drill into individual envelopes with `esign_get_status`.
-2. Archive finalized contracts and audit receipts locally via `esign_archive_evidence`.
-3. Re-verify integrity anytime via `esign_verify_seal`.
-
-## Tools
-
-| Tool | Purpose | Side Effects |
-| --- | --- | --- |
-| `esign_list_flows` | List e-signature contract flows filtered by status, counterparty, or age | Read-only |
-| `esign_get_status` | Retrieve detailed signer progress and timeline for a specific contract flow | Read-only |
-| `esign_archive_evidence` | Archive signed contract artifacts and SHA-256 hash manifest locally | Writes local archive |
-| `esign_verify_seal` | Verify archived contract PDFs against recorded SHA-256 digests and seal metadata | Read-only |
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `archiveDir` | `string` | `~/.dsh/esign-evidence` | Local directory for archived contract evidence bundles |
+This plugin is zero-config and works out of the box without plugin-level config keys. Manage external e-signature provider credentials via `dsh-keyseam`.
 
-## Security & Privacy Boundaries
+## Security & Data Boundaries
 
-- **Zero Auto-Signing**: This plugin strictly tracks, archives, and verifies—it never initiates legal signatures or applies corporate seals autonomously.
-- **Credential Hygiene**: Optional provider tokens should be managed through `dsh-keyseam` or environment variables, never hardcoded in prompts.
+- **Execution Isolation**: `Plugin Local-Only` — ledger queries, overdue tracking, evidence archiving, and SHA-256 verification execute locally; credentials are stored via `dsh-keyseam`.
+- **End-to-End Data Boundary**: `Egress: Unknown (Host-Managed)` — status summaries and overdue reminder lists enter the host LLM context according to the host's model endpoint.
+- **Legal Guardrails**: Proxy-signing, stamping, and revocation are permanently disabled; local SHA-256 bundles support internal tamper-evident archiving and do not replace judicial notarization reports.
 
-## Compatibility
+## Documentation & License
 
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**Does `esign_verify_seal` replace a judicial appraisal?**
-No. It verifies local file integrity against recorded SHA-256 hashes and certificate metadata; formal legal disputes still rely on the e-signature provider's CA/timestamp authority evidence.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Pairs with `dsh-biz-intel` (counterparty due diligence), `dsh-solo-crm`, and `dsh-keyseam`.
-
-## Development & License
-
-```bash
-pnpm install
-pnpm run check
-```
-
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+- Market Listing (ZH): [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- Market Listing (EN): [docs/MARKET-en.md](docs/MARKET-en.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- License: [LICENSE](LICENSE)

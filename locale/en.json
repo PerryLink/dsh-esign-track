@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "E-Signature Tracker & Seal Verifier",
+    "description": "Read-only e-signature lifecycle tracker across eSignBao, Fadada, and Tencent ESS with >48h overdue reminders and SHA-256 evidence seal verification.",
+    "detail": "docs/MARKET-en.md"
+  }
+}
